@@ -2,3 +2,5 @@ node_modules/
 _src/
 app/out/
 app/public/src.mp4
+app/public/majlis/
+app/.majlis-raw/
