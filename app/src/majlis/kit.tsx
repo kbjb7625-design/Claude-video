@@ -11,13 +11,14 @@ import {
 } from 'remotion';
 
 // KBJB crest colours + a deep navy for formal panels.
+// Palette sampled from the KBJB 20 Tahun "Pride of Bangi" logo.
 export const C = {
-	navy: '#0A1A3A',
-	navyA: 'rgba(10,26,58,0.86)',
-	blue: '#0D4FA3',
+	navy: '#0A2A7A',
+	navyA: 'rgba(8,30,92,0.88)',
+	blue: '#1550B8',
 	green: '#8DC63F',
-	gold: '#FFD200',
-	red: '#E31E24',
+	gold: '#FED201',
+	red: '#E30714',
 	white: '#FFFFFF',
 };
 
@@ -188,7 +189,7 @@ export const LowerShade: React.FC<{dur: number; strength?: number}> = ({dur, str
 		<AbsoluteFill
 			style={{
 				opacity: o,
-				background: `linear-gradient(180deg, rgba(10,26,58,0) 45%, rgba(10,26,58,${strength}) 82%, rgba(10,26,58,${strength}) 100%)`,
+				background: `linear-gradient(180deg, rgba(8,30,92,0) 45%, rgba(8,30,92,${strength}) 82%, rgba(8,30,92,${strength}) 100%)`,
 			}}
 		/>
 	);

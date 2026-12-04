@@ -1,7 +1,8 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
-import {MajlisMB, FPS, TOTAL} from './majlis/MajlisMB';
+import {MajlisMB, TOTAL_A} from './majlis/MajlisMB';
+import {UcapanSemangat, TOTAL_B} from './majlis/UcapanSemangat';
 import timeline from './timeline.json';
 
 export const RemotionRoot: React.FC = () => {
@@ -19,8 +20,16 @@ export const RemotionRoot: React.FC = () => {
 			<Composition
 				id="MajlisMB"
 				component={MajlisMB}
-				durationInFrames={TOTAL}
-				fps={FPS}
+				durationInFrames={TOTAL_A}
+				fps={30}
+				width={1080}
+				height={1920}
+			/>
+			<Composition
+				id="UcapanSemangat"
+				component={UcapanSemangat}
+				durationInFrames={TOTAL_B}
+				fps={30}
 				width={1080}
 				height={1920}
 			/>
