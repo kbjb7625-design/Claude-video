@@ -4,6 +4,7 @@ import {Reel} from './Reel';
 import {MajlisMB, TOTAL_A} from './majlis/MajlisMB';
 import {UcapanSemangat, TOTAL_B} from './majlis/UcapanSemangat';
 import timeline from './timeline.json';
+import {COVERS} from './majlis/Covers';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -33,6 +34,9 @@ export const RemotionRoot: React.FC = () => {
 				width={1080}
 				height={1920}
 			/>
+			{COVERS.map((c) => (
+				<Composition key={c.id} id={c.id} component={c.component} durationInFrames={90} fps={30} width={1080} height={1920} />
+			))}
 		</>
 	);
 };
