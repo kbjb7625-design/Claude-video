@@ -14,10 +14,10 @@ import '../fonts';
 import {FONT_CSS, SAFE, SAFE_W, YELLOW, DARK} from '../theme';
 import {SEC, SHOTS, TOTAL, Shot} from './timeline';
 
-const LOGO = staticFile('logo-2026.png');
-const RED = '#E11D2A';
-const shadow = '0 6px 24px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.6)';
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const LOGO = staticFile('logo-2026.png');
+export const RED = '#E11D2A';
+export const shadow = '0 6px 24px rgba(0,0,0,0.6), 0 2px 4px rgba(0,0,0,0.6)';
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // Card geometry (landscape photos framed on a blurred background).
 const CARD_W = 1000;
@@ -25,19 +25,19 @@ const CARD_H = Math.round((CARD_W * 9) / 16);
 const CARD_CY = 1000;
 const BELOW_CARD = CARD_CY + CARD_H / 2 + 34; // where bottom captions sit
 
-const useSpring = (delay = 0, damping = 14, mass = 0.7) => {
+export const useSpring = (delay = 0, damping = 14, mass = 0.7) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	return spring({frame: frame - delay, fps, config: {damping, mass}});
 };
-const useFadeOut = (dur: number, len = 10) => {
+export const useFadeOut = (dur: number, len = 10) => {
 	const frame = useCurrentFrame();
 	return interpolate(frame, [dur - len, dur], [1, 0], {...clamp, easing: Easing.in(Easing.cubic)});
 };
 
 /* ------------------------------ PHOTOS ------------------------------ */
 
-const ShotView: React.FC<{shot: Shot; index: number}> = ({shot, index}) => {
+export const ShotView: React.FC<{shot: Shot; index: number}> = ({shot, index}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const dir = index % 2 === 0 ? 1 : -1;
@@ -142,7 +142,7 @@ const ShotView: React.FC<{shot: Shot; index: number}> = ({shot, index}) => {
 	);
 };
 
-const CutFlash: React.FC = () => {
+export const CutFlash: React.FC = () => {
 	const frame = useCurrentFrame();
 	const o = interpolate(frame, [0, 2, 7], [0.35, 0.2, 0], clamp);
 	const x = interpolate(frame, [0, 9], [-400, 1400], clamp);
@@ -165,7 +165,7 @@ const CutFlash: React.FC = () => {
 	);
 };
 
-const Grade: React.FC = () => (
+export const Grade: React.FC = () => (
 	<AbsoluteFill style={{pointerEvents: 'none'}}>
 		<AbsoluteFill
 			style={{background: 'radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.45) 100%)'}}
@@ -179,7 +179,7 @@ const Grade: React.FC = () => (
 	</AbsoluteFill>
 );
 
-const Progress: React.FC = () => {
+export const Progress: React.FC<{total?: number}> = ({total = TOTAL}) => {
 	const frame = useCurrentFrame();
 	return (
 		<div
@@ -194,14 +194,14 @@ const Progress: React.FC = () => {
 				overflow: 'hidden',
 			}}
 		>
-			<div style={{width: `${(frame / TOTAL) * 100}%`, height: '100%', background: YELLOW}} />
+			<div style={{width: `${(frame / total) * 100}%`, height: '100%', background: YELLOW}} />
 		</div>
 	);
 };
 
 /* ------------------------------ TEXT BITS ------------------------------ */
 
-const Words: React.FC<{
+export const Words: React.FC<{
 	text: string;
 	start?: number;
 	step?: number;
@@ -241,7 +241,7 @@ const Words: React.FC<{
 	);
 };
 
-const Chip: React.FC<{children: React.ReactNode; s: number; color?: string; fg?: string}> = ({
+export const Chip: React.FC<{children: React.ReactNode; s: number; color?: string; fg?: string}> = ({
 	children,
 	s,
 	color = YELLOW,
@@ -293,7 +293,7 @@ const SubBox: React.FC<{text: string; s: number; top?: number}> = ({text, s, top
 	</div>
 );
 
-const Heart: React.FC<{size: number; color?: string}> = ({size, color = RED}) => (
+export const Heart: React.FC<{size: number; color?: string}> = ({size, color = RED}) => (
 	<svg width={size} height={size} viewBox="0 0 24 24">
 		<path
 			d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.2 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4h3.2c.8-1.2 2.2-2.4 4.4-2.4 3.8 0 5.7 3.9 4 7.2C19.5 16.4 12 21 12 21z"
@@ -309,7 +309,7 @@ const Check: React.FC<{size: number}> = ({size}) => (
 	</svg>
 );
 
-const Ball: React.FC<{size: number; spin: number}> = ({size, spin}) => (
+export const Ball: React.FC<{size: number; spin: number}> = ({size, spin}) => (
 	<svg width={size} height={size} viewBox="0 0 100 100" style={{transform: `rotate(${spin}deg)`}}>
 		<circle cx="50" cy="50" r="46" fill="white" stroke="#111" strokeWidth="4" />
 		<polygon points="50,30 69,44 62,66 38,66 31,44" fill="#111" />
@@ -317,7 +317,7 @@ const Ball: React.FC<{size: number; spin: number}> = ({size, spin}) => (
 	</svg>
 );
 
-const Top: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Top: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
 	<div style={{position: 'absolute', top: SAFE.top + 10, left: SAFE.left, width: SAFE_W, ...style}}>
 		{children}
 	</div>
@@ -325,7 +325,7 @@ const Top: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = 
 
 /* ------------------------------ SECTIONS ------------------------------ */
 
-const Hook: React.FC<{dur: number}> = ({dur}) => {
+export const Hook: React.FC<{dur: number}> = ({dur}) => {
 	const frame = useCurrentFrame();
 	const out = useFadeOut(dur, 8);
 	const big = useSpring(10, 9);

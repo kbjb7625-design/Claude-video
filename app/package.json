@@ -9,7 +9,8 @@
     "render": "remotion render src/index.ts Reel out/final.mp4 --crf=16",
     "ft:prepare": "python3 -I tools/prepare_final_training.py",
     "ft:preview": "remotion render src/index.ts FinalTraining2026 out/final-training-2026-preview.mp4 --scale=0.5 --crf=26 --muted",
-    "ft:render": "remotion render src/index.ts FinalTraining2026 out/final-training-2026.mp4 --crf=18 --muted"
+    "ft:render": "remotion render src/index.ts FinalTraining2026 out/final-training-2026.mp4 --crf=18 --muted",
+    "ft:teaser": "remotion render src/index.ts FinalTraining2026Teaser out/final-training-2026-teaser.mp4 --crf=18 --muted"
   },
   "keywords": [],
   "author": "",
