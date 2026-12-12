@@ -13,7 +13,7 @@ const SECTIONS: Record<string, Row[]> = {
 	hook: [
 		['00', 'full', 45, 0.5],
 		['01', 'full', 30, 0.45],
-		['03', 'full', 45, 0.5],
+		['02', 'full', 45, 0.4],
 	],
 	title: [['45', 'bg', 120]],
 	montage: [
@@ -64,17 +64,18 @@ const SECTIONS: Record<string, Row[]> = {
 	],
 	farewell: [
 		['53', 'card', 60],
-		['46', 'full', 75, 0.56],
-		['89', 'tall', 90, 0.2],
-		['47', 'full', 105, 0.63],
+		['46', 'full', 60, 0.56],
+		// Neutral wide shots: nobody singled out as a leaver.
+		['03', 'full', 105, 0.5],
+		['04', 'card', 105],
 	],
 	recap: [
-		['02', 'card', 15],
+		['49', 'card', 15],
 		['59', 'card', 15],
 		['74', 'card', 15],
 		['05', 'full', 15, 0.5],
 	],
-	end: [['03', 'full', 165, 0.5]],
+	end: [['45', 'bg', 165]],
 };
 
 export const SHOTS: Shot[] = [];

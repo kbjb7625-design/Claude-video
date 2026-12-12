@@ -703,8 +703,10 @@ const End: React.FC<{dur: number}> = ({dur}) => {
 						transform: `scale(${0.8 + tag * 0.2})`,
 					}}
 				>
-					<div style={{fontFamily: 'Anton', fontSize: 64, color: YELLOW, textShadow: shadow, letterSpacing: 2}}>
-						DARI BANGI, UNTUK BANGI.
+					<div style={{fontFamily: 'Anton', fontSize: 66, lineHeight: 1.08, color: YELLOW, textShadow: shadow, letterSpacing: 2, textAlign: 'center'}}>
+						EVERYBODY PLAYS,
+						<br />
+						NO ONE GETS PAID.
 					</div>
 					<div style={{fontFamily: 'Montserrat', fontWeight: 600, fontSize: 30, color: 'rgba(255,255,255,0.9)', textShadow: shadow}}>
 						Kelab Bolasepak Junior Bangi
