@@ -63,9 +63,9 @@ const SECTIONS: Record<string, Row[]> = {
 		['20', 'card', 60],
 	],
 	farewell: [
-		['53', 'card', 60],
-		['46', 'full', 60, 0.56],
-		// Neutral wide shots: nobody singled out as a leaver.
+		// Neutral wide shots only: nobody singled out as a leaver.
+		['54', 'card', 60],
+		['66', 'card', 60],
 		['03', 'full', 105, 0.5],
 		['04', 'card', 105],
 	],
