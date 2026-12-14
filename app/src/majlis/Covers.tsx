@@ -211,8 +211,29 @@ export const CoverB2: React.FC = () => (
 				lineHeight: 1,
 			}}
 		>
-			<div style={{fontSize: 54}}>Jumpa di</div>
-			<div style={{fontSize: 78}}>Ipoh!</div>
+			<div style={{fontSize: 46}}>MYL</div>
+			<div style={{fontSize: 46}}>National Finale</div>
+			<div style={{height: 10}} />
+			<div style={{background: C.navy, color: 'white', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 22, padding: '6px 12px', borderRadius: 7, letterSpacing: 0.5}}>
+				18–20 Dis 2026
+			</div>
+		</div>
+		<div
+			style={{
+				position: 'absolute',
+				top: 1700,
+				width: 1080,
+				textAlign: 'center',
+				fontFamily: 'Anton',
+				fontSize: 120,
+				lineHeight: 1,
+				color: C.gold,
+				textTransform: 'uppercase',
+				letterSpacing: 2,
+				textShadow: '0 6px 0 rgba(0,0,0,0.35)',
+			}}
+		>
+			Jumpa di Ipoh!
 		</div>
 	</AbsoluteFill>
 );
