@@ -28,6 +28,7 @@ export const ASPECT: Record<string, number> = {
 	'team5.jpg': 16 / 9,
 	'team6.jpg': 16 / 9,
 	'team7.jpg': 1276 / 779,
+	'ipoh_sendoff.jpg': 2000 / 1126,
 	'rasmi_mb.jpg': 1.5,
 	'wakil_kbjb.jpg': 4 / 3,
 	'bendera.jpg': 0.75,

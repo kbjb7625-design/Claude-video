@@ -1,9 +1,10 @@
 import React from 'react';
-import {AbsoluteFill, Audio, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import '../fonts';
 import {FONT_CSS} from '../theme';
 import {Bar, C, LogoBug, LowerShade, LOWER_BOTTOM, SAFE} from './kit';
 import {
+	BlurPhoto,
 	clamp,
 	Clip,
 	Confetti,
@@ -14,7 +15,6 @@ import {
 	MB_NAME,
 	MB_TITLE,
 	Outro20,
-	Photo,
 	PhotoBand,
 	PunchWords,
 	Sticker,
@@ -26,7 +26,24 @@ import {
 const s = (sec: number) => Math.round(sec * FPS);
 const A2 = (t: number) => t + 9.5; // clip time (s) for video time t during the speech
 const K4 = (t: number) => A2(t) - 19.47; // wide camera
-export const TOTAL_B = s(27);
+export const TOTAL_B = s(33.8);
+
+// The five squads going to Ipoh, in the club's order. `rc` frames the photo in the
+// roll-call card, `mo` in the small mosaic card (both object-position).
+type Team = {src: string; ar: number; label: string; bg: string; fg: string; rc: string; mo: string};
+const TEAMS: Team[] = [
+	{src: 'ipoh_u8.jpg', ar: 1119 / 1406, label: 'U8', bg: '#13203A', fg: '#F5A91B', rc: '50% 92%', mo: '50% 79%'},
+	{src: 'ipoh_u10.jpg', ar: 1200 / 1600, label: 'U10', bg: '#114D2E', fg: '#F5A91B', rc: '50% 94%', mo: '50% 97%'},
+	{src: 'ipoh_storm.jpg', ar: 4 / 3, label: 'U14 · Storm', bg: '#13203A', fg: '#F5A91B', rc: '50% 50%', mo: '50% 70%'},
+	{src: 'ipoh_hurricane.jpg', ar: 1.5, label: 'U14 · Hurricane', bg: '#F5A91B', fg: '#13203A', rc: '50% 50%', mo: '50% 50%'},
+	{src: 'ipoh_u16.jpg', ar: 1.5, label: 'U16', bg: '#13203A', fg: '#F5A91B', rc: '50% 50%', mo: '50% 50%'},
+];
+
+// After the speech the music lifts and each squad gets two beats (Life of Riley's
+// strong hits land at these video times).
+const RC_START = 20.4;
+const RC_CUTS = [20.83, 21.99, 23.18, 24.35, 25.53, 26.7];
+const SEND_END = 30.23;
 
 type Shot = {from: number; to: number; el: (dur: number) => React.ReactNode; flash?: boolean; confetti?: boolean};
 
@@ -37,22 +54,129 @@ const SHOTS: Shot[] = [
 	{from: s(2), to: s(4.5), el: (d) => <Clip src="mb_angle2.mp4" at={11.5} dur={d} zoom={[1.0, 1.06]} />, flash: true},
 	// The ask
 	{from: s(4.5), to: s(8.2), el: (d) => <Clip src="mb_angle2.mp4" at={6.0} dur={d} />, flash: true},
-	// The message — two cameras + the players.
-	{from: s(8.2), to: s(9.2), el: (d) => <Clip src="mb_angle2.mp4" at={A2(8.2)} dur={d} />},
-	{from: s(9.2), to: s(9.7), el: (d) => <PhotoBand src="team5.jpg" dur={d} card />, flash: true},
-	{from: s(9.7), to: s(10.2), el: (d) => <PhotoBand src="team4.jpg" dur={d} card />, flash: true},
-	{from: s(10.2), to: s(11.2), el: (d) => <PhotoBand src="team6.jpg" dur={d} card />, flash: true},
-	{from: s(11.2), to: s(12.7), el: (d) => <Clip src="mb_4k_full.mp4" at={K4(11.2)} dur={d} zoom={[1.0, 1.05]} />},
+	// The message: Dato' MB stays on screen; the squads appear on "tahniah".
+	{from: s(8.2), to: s(10.2), el: (d) => <Clip src="mb_angle2.mp4" at={A2(8.2)} dur={d} zoom={[1.0, 1.06]} />},
+	{from: s(10.2), to: s(12.7), el: (d) => <Clip src="mb_4k_full.mp4" at={K4(10.2)} dur={d} zoom={[1.0, 1.05]} />},
 	{from: s(12.7), to: s(13.7), el: (d) => <Clip src="mb_angle2.mp4" at={A2(12.7)} dur={d} zoom={[1.05, 1.1]} />},
-	{from: s(13.7), to: s(14.5), el: (d) => <PhotoBand src="team1.jpg" dur={d} card />, flash: true, confetti: true},
-	{from: s(14.5), to: s(15.3), el: (d) => <PhotoBand src="team7.jpg" dur={d} card />, flash: true},
-	{from: s(15.3), to: s(16.3), el: (d) => <Photo src="team2.jpg" dur={d} pos="50% 55%" />, flash: true},
-	{from: s(16.3), to: s(18.2), el: (d) => <Clip src="mb_angle2.mp4" at={A2(16.3)} dur={d} zoom={[1.0, 1.15]} origin="50% 30%" />},
-	{from: s(18.2), to: s(19.2), el: (d) => <PhotoBand src="team3.jpg" dur={d} card />, flash: true},
-	{from: s(19.2), to: s(20.4), el: (d) => <Clip src="mb_4k_full.mp4" at={K4(19.2)} dur={d} />},
-	// Send-off
-	{from: s(20.4), to: s(23.4), el: (d) => <Photo src="team1.jpg" dur={d} pos="50% 60%" from={1.05} to={1.15} />, flash: true, confetti: true},
+	{from: s(13.7), to: s(16.3), el: (d) => <Mosaic dur={d} />, flash: true, confetti: true},
+	{from: s(16.3), to: s(18.2), el: (d) => <Clip src="mb_angle2.mp4" at={A2(16.3)} dur={d} zoom={[1.0, 1.15]} origin="50% 30%" />, flash: true},
+	{from: s(18.2), to: s(RC_START), el: (d) => <Clip src="mb_4k_full.mp4" at={K4(18.2)} dur={d} zoom={[1.0, 1.05]} />},
+	// "Pesanan ini untuk mereka" — roll-call of the five squads.
+	{from: s(RC_START), to: s(RC_CUTS[0]), el: (d) => <BlurPhoto src="ipoh_sendoff.jpg" dur={d} tint={0.6} />, flash: true},
+	...TEAMS.map((tm, k): Shot => ({
+		from: s(RC_CUTS[k]),
+		to: s(RC_CUTS[k + 1]),
+		el: (d) => <TeamCard team={tm} dur={d} />,
+		flash: true,
+	})),
+	// Send-off from the club
+	{
+		from: s(RC_CUTS[5]),
+		to: s(SEND_END),
+		el: (d) => <PhotoBand src="ipoh_sendoff.jpg" dur={d} card top={300} />,
+		flash: true,
+		confetti: true,
+	},
 ];
+
+/** All five squads pop in as small cards on "tahniah". */
+const Mosaic: React.FC<{dur: number}> = ({dur}) => {
+	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const W = 450;
+	const H = 300;
+	const spots = [
+		[75, 260],
+		[555, 260],
+		[75, 590],
+		[555, 590],
+		[315, 920],
+	];
+	return (
+		<AbsoluteFill>
+			<BlurPhoto src="ipoh_sendoff.jpg" dur={dur} tint={0.55} />
+			{TEAMS.map((tm, k) => {
+				const at = 1 + k * 7;
+				const p = spring({frame: f - at, fps, config: {damping: 11, mass: 0.5}});
+				const z = interpolate(f, [0, dur], [1.0, 1.06]);
+				if (f < at) return null;
+				return (
+					<div
+						key={k}
+						style={{
+							position: 'absolute',
+							left: spots[k][0],
+							top: spots[k][1],
+							width: W,
+							height: H,
+							border: '8px solid white',
+							borderRadius: 16,
+							overflow: 'hidden',
+							boxShadow: '0 18px 40px rgba(0,0,0,0.5)',
+							transform: `scale(${0.6 + p * 0.4})`,
+							opacity: Math.min(1, p * 1.6),
+						}}
+					>
+						<Img
+							src={m(tm.src)}
+							style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: tm.mo, transform: `scale(${z})`}}
+						/>
+						<div style={{position: 'absolute', left: 10, bottom: 10}}>
+							<Sticker text={tm.label} delay={at + 4} dur={dur + 10} bg={tm.bg} color={tm.fg} size={26} font="Anton" />
+						</div>
+					</div>
+				);
+			})}
+		</AbsoluteFill>
+	);
+};
+
+/** One squad: the whole photo as a card (nobody cropped out), its name below. */
+const TeamCard: React.FC<{team: Team; dur: number}> = ({team, dur}) => {
+	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const W = 980;
+	const top = 380;
+	const h = Math.min(W / team.ar, 820);
+	const pop = spring({frame: f, fps, config: {damping: 12, mass: 0.5}});
+	const z = interpolate(f, [0, dur], [1.0, 1.05]);
+	return (
+		<AbsoluteFill style={{backgroundColor: C.navy, overflow: 'hidden'}}>
+			<Img
+				src={m(team.src)}
+				style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(36px) brightness(0.5) saturate(1.2)', transform: 'scale(1.25)'}}
+			/>
+			<div
+				style={{
+					position: 'absolute',
+					top,
+					left: (1080 - W) / 2,
+					width: W,
+					height: h,
+					overflow: 'hidden',
+					border: '12px solid white',
+					borderRadius: 18,
+					boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+					transform: `scale(${0.88 + pop * 0.12})`,
+				}}
+			>
+				<Img
+					src={m(team.src)}
+					style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: team.rc, transform: `scale(${z})`}}
+				/>
+			</div>
+			<div style={{position: 'absolute', top: top + h + 36, width: 1080, display: 'flex', justifyContent: 'center'}}>
+				<Sticker text={team.label} delay={3} dur={dur + 10} bg={team.bg} color={team.fg} size={team.label.length > 6 ? 84 : 120} font="Anton" />
+			</div>
+		</AbsoluteFill>
+	);
+};
+
+const RollHeader: React.FC<{dur: number}> = ({dur}) => (
+	<div style={{position: 'absolute', top: SAFE.top, left: SAFE.left}}>
+		<Sticker text="Pesanan ini untuk mereka" delay={1} dur={dur} bg="white" color={C.navy} size={44} />
+	</div>
+);
 
 // Subtitle lines (video time, seconds) — timed from the speech audio.
 const SUBS: [string, number, number][] = [
@@ -155,16 +279,16 @@ const Ask: React.FC<{dur: number}> = ({dur}) => {
 
 const SendOff: React.FC<{dur: number}> = ({dur}) => (
 	<>
-		<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,30,92,0.25) 0%, rgba(8,30,92,0.15) 35%, rgba(8,30,92,0.9) 70%)'}} />
+		<LowerShade dur={dur + 10} strength={0.7} />
 		<div style={{position: 'absolute', left: SAFE.left, right: SAFE.right - 80, bottom: LOWER_BOTTOM + 10}}>
 			<PunchWords
 				dur={dur + 10}
 				size={120}
 				words={[
-					{w: 'Semoga', at: 3},
-					{w: 'berjaya,', at: 9},
-					{w: 'Pasukan', at: 16, color: C.gold},
-					{w: 'KBJB!', at: 22, color: C.gold},
+					{w: 'Semoga', at: 6},
+					{w: 'berjaya,', at: 12},
+					{w: 'Pasukan', at: 19, color: C.gold},
+					{w: 'KBJB!', at: 25, color: C.gold},
 				]}
 			/>
 			<div style={{height: 20}} />
@@ -176,7 +300,7 @@ const SendOff: React.FC<{dur: number}> = ({dur}) => (
 );
 
 const OutroB: React.FC<{dur: number}> = ({dur}) => (
-	<Outro20 dur={dur} headline="Terima Kasih, Dato'!" sub="atas pesanan semangat untuk pemain KBJB" />
+	<Outro20 dur={dur} headline="Terima Kasih, Dato'!" sub="atas sumbangan & pesanan semangat untuk KBJB" />
 );
 
 // Music: ducks under every spoken line, opens up between them.
@@ -199,7 +323,7 @@ export const UcapanSemangat: React.FC = () => (
 						<Flash strength={0.5} />
 					</Sequence>
 				) : null}
-				{sh.confetti ? <Confetti seed={`c${k}`} originY={sh.from > s(20) ? 1000 : 760} /> : null}
+				{sh.confetti ? <Confetti seed={`c${k}`} originY={sh.from > s(20) ? 800 : 700} /> : null}
 			</Sequence>
 		))}
 
@@ -218,14 +342,17 @@ export const UcapanSemangat: React.FC = () => (
 		{SUBS.map(([t, a, b], k) => (
 			<Karaoke key={k} text={t} start={s(a)} end={s(b)} size={t.length > 34 ? 54 : 62} />
 		))}
-		<Sequence from={s(20.4)} durationInFrames={s(3)}>
-			<SendOff dur={s(3)} />
+		<Sequence from={s(RC_START)} durationInFrames={s(RC_CUTS[5]) - s(RC_START)}>
+			<RollHeader dur={s(RC_CUTS[5]) - s(RC_START)} />
 		</Sequence>
-		<Sequence from={s(2)} durationInFrames={s(21.4)}>
+		<Sequence from={s(RC_CUTS[5])} durationInFrames={s(SEND_END) - s(RC_CUTS[5])}>
+			<SendOff dur={s(SEND_END) - s(RC_CUTS[5])} />
+		</Sequence>
+		<Sequence from={s(2)} durationInFrames={s(SEND_END) - s(2)}>
 			<LogoBug />
 		</Sequence>
-		<Sequence from={s(23.4)} durationInFrames={TOTAL_B - s(23.4)}>
-			<OutroB dur={TOTAL_B - s(23.4)} />
+		<Sequence from={s(SEND_END)} durationInFrames={TOTAL_B - s(SEND_END)}>
+			<OutroB dur={TOTAL_B - s(SEND_END)} />
 		</Sequence>
 
 		{/* Speech: cold-open line, the ask, then the full message. */}
