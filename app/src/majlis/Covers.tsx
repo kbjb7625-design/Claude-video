@@ -130,27 +130,89 @@ export const CoverB1: React.FC = () => (
 );
 
 /* ---------- Video B, option 2: MB above, players below ---------- */
+// The five squads going to Ipoh, equal tiles (3:2 so no one at the edge is cut).
+const SQUADS: [string, string, string][] = [
+	['ipoh_u8.jpg', 'U8', '50% 79%'],
+	['ipoh_u10.jpg', 'U10', '50% 97%'],
+	['ipoh_storm.jpg', 'U14 · Storm', '50% 70%'],
+	['ipoh_hurricane.jpg', 'U14 · Hurricane', '50% 50%'],
+	['ipoh_u16.jpg', 'U16', '50% 50%'],
+];
+const TW = 312;
+const TH = 208;
+const tileAt = (k: number) => ({left: 60 + (k % 3) * (TW + 12), top: 1248 + Math.floor(k / 3) * (TH + 12)});
+
 export const CoverB2: React.FC = () => (
 	<AbsoluteFill style={{backgroundColor: C.navy}}>
 		<style>{FONT_CSS}</style>
 		<div style={{position: 'absolute', top: 0, left: 0, width: 1080, height: 1040, overflow: 'hidden'}}>
 			<Fill src="cover_mb_smile.jpg" pos="50% 8%" />
 		</div>
-		<div style={{position: 'absolute', top: 1260, left: 0, width: 1080, height: 660, overflow: 'hidden'}}>
-			<Fill src="team7.jpg" pos="50% 40%" />
-		</div>
-		<div style={{position: 'absolute', top: 960, left: 0, width: 1080, height: 330, background: C.red, boxShadow: '0 0 60px rgba(0,0,0,0.5)'}} />
+		<div style={{position: 'absolute', top: 960, left: 0, width: 1080, height: 276, background: C.red, boxShadow: '0 0 60px rgba(0,0,0,0.5)'}} />
 		<Crest size={140} style={{position: 'absolute', top: 280, right: 70}} />
-		<div style={{position: 'absolute', top: 985, left: 70, right: 70}}>
-			<Big size={118}>Dato&apos; MB wish</Big>
-			<Big size={118} color={C.gold}>
+		<div style={{position: 'absolute', top: 978, left: 60, right: 60}}>
+			<Big size={98}>Dato&apos; MB wish</Big>
+			<Big size={98} color={C.gold}>
 				pemain KBJB!
 			</Big>
-			<div style={{height: 12}} />
-			<Bar text={MB_NAME} delay={0} dur={HOLD} bg="white" color={C.navy} size={32} accent={C.gold} />
+			<div style={{height: 10}} />
+			<Bar text={MB_NAME} delay={0} dur={HOLD} bg="white" color={C.navy} size={30} accent={C.gold} />
 		</div>
-		<div style={{position: 'absolute', top: 1320, left: 70}}>
-			<Sticker text="Jumpa di Ipoh!" delay={0} dur={HOLD} bg={C.gold} color={C.navy} size={40} font="Anton" />
+		{SQUADS.map(([src, label, pos], k) => (
+			<div
+				key={src}
+				style={{
+					position: 'absolute',
+					...tileAt(k),
+					width: TW,
+					height: TH,
+					border: '5px solid white',
+					borderRadius: 12,
+					overflow: 'hidden',
+					boxSizing: 'border-box',
+				}}
+			>
+				<Fill src={src} pos={pos} />
+				<div
+					style={{
+						position: 'absolute',
+						left: 6,
+						bottom: 6,
+						background: C.navy,
+						color: C.gold,
+						fontFamily: 'Anton',
+						fontSize: 24,
+						lineHeight: 1,
+						padding: '5px 10px',
+						borderRadius: 7,
+						textTransform: 'uppercase',
+						letterSpacing: 1,
+					}}
+				>
+					{label}
+				</div>
+			</div>
+		))}
+		<div
+			style={{
+				position: 'absolute',
+				...tileAt(5),
+				width: TW,
+				height: TH,
+				borderRadius: 12,
+				background: C.gold,
+				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'center',
+				alignItems: 'center',
+				fontFamily: 'Anton',
+				color: C.navy,
+				textTransform: 'uppercase',
+				lineHeight: 1,
+			}}
+		>
+			<div style={{fontSize: 54}}>Jumpa di</div>
+			<div style={{fontSize: 78}}>Ipoh!</div>
 		</div>
 	</AbsoluteFill>
 );
