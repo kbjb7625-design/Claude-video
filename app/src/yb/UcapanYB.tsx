@@ -65,7 +65,7 @@ const SUBS: {from: number; to: number; words: W[]}[] = [
 			{t: 'ni.', s: 9.14},
 		],
 	},
-	{from: 9.3, to: 11.03, words: [{t: 'KBJB,', s: 9.36}, {t: 'HUA!', s: 10.1}]},
+	{from: 9.3, to: 11.03, words: [{t: 'KBJB,', s: 9.36}, {t: 'Hu', s: 10.1}, {t: 'Ha!', s: 10.32}]},
 ];
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -148,7 +148,6 @@ const NameCard: React.FC = () => {
 	const {fps} = useVideoConfig();
 	const a = spring({frame: frame - 4, fps, config: {damping: 13, mass: 0.6}});
 	const b = spring({frame: frame - 10, fps, config: {damping: 13, mass: 0.6}});
-	const c = spring({frame: frame - 16, fps, config: {damping: 13, mass: 0.6}});
 	const out = interpolate(frame, [NAME_DUR - 10, NAME_DUR], [1, 0], clamp);
 	return (
 		<div
@@ -164,26 +163,21 @@ const NameCard: React.FC = () => {
 				gap: 10,
 			}}
 		>
-			<div style={{transform: `translateX(${(1 - a) * -500}px)`}}>
-				<Pill bg={YELLOW} color={NAVY} size={30}>
-					YB TUAN
-				</Pill>
-			</div>
 			<div
 				style={{
 					fontFamily: 'Anton',
-					fontSize: 104,
+					fontSize: 116,
 					lineHeight: 1,
 					color: 'white',
 					WebkitTextStroke: `8px ${NAVY}`,
 					paintOrder: 'stroke fill',
-					transform: `translateX(${(1 - b) * -800}px) rotate(-2deg)`,
+					transform: `translateX(${(1 - a) * -800}px) rotate(-2deg)`,
 					textShadow: '0 8px 24px rgba(0,0,0,0.45)',
 				}}
 			>
-				SYAHREDZAN JOHAN
+				YB SYAHREDZAN
 			</div>
-			<div style={{transform: `scale(${c})`, transformOrigin: '0% 50%'}}>
+			<div style={{transform: `scale(${b})`, transformOrigin: '0% 50%'}}>
 				<Pill bg="white" color={NAVY} size={32} style={{letterSpacing: '0.18em'}}>
 					AHLI PARLIMEN BANGI
 				</Pill>
@@ -384,6 +378,17 @@ const Outro: React.FC = () => {
 				>
 					Terima kasih,{' '}
 					<span style={{fontWeight: 900, color: YELLOW}}>YB Syahredzan!</span>
+					<div
+						style={{
+							marginTop: 8,
+							fontWeight: 800,
+							fontSize: 28,
+							letterSpacing: '0.16em',
+							color: 'rgba(255,255,255,0.85)',
+						}}
+					>
+						AHLI PARLIMEN BANGI
+					</div>
 				</div>
 			</AbsoluteFill>
 		</AbsoluteFill>
